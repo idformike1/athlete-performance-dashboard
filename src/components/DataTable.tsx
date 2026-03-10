@@ -16,7 +16,8 @@ export const DataTable: React.FC<DataTableProps> = ({ athletes, academy }) => {
     const totalPages = Math.ceil(sortedAthletes.length / pageSize);
     const paginatedAthletes = sortedAthletes.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-    const getMetricLabel = (ath: Athlete) => {
+    const getMetricLabel = (ath: Athlete | undefined) => {
+        if (!ath) return 'Metric';
         switch (ath.academy) {
             case Academy.Football: return 'Sprint / Endur';
             case Academy.Archery: return 'Accu / Stab';
@@ -59,8 +60,8 @@ export const DataTable: React.FC<DataTableProps> = ({ athletes, academy }) => {
                                     <td className="px-6 py-4 text-sm font-semibold text-text">{ath.name}</td>
                                     <td className="px-6 py-4 text-sm">
                                         <span className={`px-2 py-1 rounded-md text-xs font-medium ${ath.academy === Academy.Football ? 'bg-blue-50 text-blue-700' :
-                                                ath.academy === Academy.Archery ? 'bg-green-50 text-green-700' :
-                                                    'bg-orange-50 text-orange-700'
+                                            ath.academy === Academy.Archery ? 'bg-green-50 text-green-700' :
+                                                'bg-orange-50 text-orange-700'
                                             }`}>
                                             {ath.academy}
                                         </span>
